@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf-8><title>Exploit monitor report</title><style>body{font:14px/1.45 system-ui,sans-serif;max-width:1000px;margin:2em auto;padding:0 1em}table{border-collapse:collapse;width:100%;margin:.5em 0}td,th{border:1px solid #999;padding:4px 8px;text-align:left}code,pre{font-family:Consolas,monospace;font-size:12px}pre{background:#f4f4f4;padding:8px;overflow:auto}h3{margin-top:1.6em}</style>
+<h1>DeFi Exploit Monitor: alert report</h1>
+<p>5 findings, 5 at alert level (score 50 or more). Prototype output; not a guarantee of protection.</p>
+<table><tr><th>Severity<th>Score<th>Protocol<th>Block<th>Transaction<th>Status</tr>
+<tr><td>CRITICAL<td>91<td>DemoVault<td>100<td><code>0x757067726164652d7468656e2d647261696e0000000000000000000000000000</code><td>active</tr>
+<tr><td>CRITICAL<td>90<td>DemoVault<td>100<td><code>0x666c6173682d6c6f6769632d647261696e000000000000000000000000000000</code><td>active</tr>
+<tr><td>CRITICAL<td>88<td>DemoVault<td>100<td><code>0x7265656e7472616e742d73686170650000000000000000000000000000000000</code><td>active</tr>
+<tr><td>CRITICAL<td>88<td>DemoVault<td>100<td><code>0x70726963652d7368617065000000000000000000000000000000000000000000</code><td>active</tr>
+<tr><td>MEDIUM<td>65<td>DemoVault<td>100<td><code>0x7768616c652d6578697400000000000000000000000000000000000000000000</code><td>active</tr>
+</table>
+<h3>CRITICAL 91: DemoVault, block 100</h3><p><code>0x757067726164652d7468656e2d647261696e0000000000000000000000000000</code><br>sender <code>0x0000000000000000000000000000000000000015</code>, detected 0.0s after block time</p><ul>
+<li><b>R3_PRIVILEGED_CHANGE</b> (40): privileged change: Upgraded</li>
+<li><b>R3_OUTFLOW_AFTER_CHANGE</b> (88): lost 40.0% after privileged change (Upgraded)</li>
+<li><b>R4_LARGE_OUTFLOW</b> (71): protocol lost 40.0% of a tracked balance in one transaction</li>
+</ul>
+<p>Fund movements (raw amounts):</p><pre>0x0000000000000000000000000000000000000011 -&gt; 0x0000000000000000000000000000000000000015  0x0000000000000000000000000000000000000012  400000000000000000000</pre>
+<p>Call timeline:</p><pre>CALL 0x00000000 -&gt; 0x00000000 0x00000000</pre>
+<h3>CRITICAL 90: DemoVault, block 100</h3><p><code>0x666c6173682d6c6f6769632d647261696e000000000000000000000000000000</code><br>sender <code>0x0000000000000000000000000000000000000014</code>, detected 0.0s after block time</p><ul>
+<li><b>R4_LARGE_OUTFLOW</b> (90): protocol lost 70.0% of a tracked balance in one transaction using a flash loan (Balancer V2)</li>
+</ul>
+<p>Fund movements (raw amounts):</p><pre>0x0000000000000000000000000000000000000011 -&gt; 0x0000000000000000000000000000000000000016  0x0000000000000000000000000000000000000012  700000000000000000000</pre>
+<p>Call timeline:</p><pre>CALL 0x00000000 -&gt; 0x00000000 0x00000000
+  CALL 0x00000000 -&gt; 0x00000000 0x00000000
+    CALL 0x00000000 -&gt; 0x00000000 0xf04f2707
+      CALL 0x00000000 -&gt; 0x00000000 0x00000000</pre>
+<h3>CRITICAL 88: DemoVault, block 100</h3><p><code>0x7265656e7472616e742d73686170650000000000000000000000000000000000</code><br>sender <code>0x0000000000000000000000000000000000000014</code>, detected 0.0s after block time</p><ul>
+<li><b>R2_REENTRANT_DRAIN</b> (85): protocol re-entered while active (depth 2), lost 12.0%</li>
+<li><b>R4_LARGE_OUTFLOW</b> (59): protocol lost 12.0% of a tracked balance in one transaction</li>
+</ul>
+<p>Fund movements (raw amounts):</p><pre>0x0000000000000000000000000000000000000011 -&gt; 0x0000000000000000000000000000000000000016  0x0000000000000000000000000000000000000012  60000000000000000000
+0x0000000000000000000000000000000000000011 -&gt; 0x0000000000000000000000000000000000000016  0x0000000000000000000000000000000000000012  60000000000000000000</pre>
+<p>Call timeline:</p><pre>CALL 0x00000000 -&gt; 0x00000000 0x00000000
+  CALL 0x00000000 -&gt; 0x00000000 0x00000000
+    CALL 0x00000000 -&gt; 0x00000000 0x00000000
+      CALL 0x00000000 -&gt; 0x00000000 0x00000000</pre>
+<h3>CRITICAL 88: DemoVault, block 100</h3><p><code>0x70726963652d7368617065000000000000000000000000000000000000000000</code><br>sender <code>0x0000000000000000000000000000000000000014</code>, detected 0.0s after block time</p><ul>
+<li><b>R1_PRICE_MANIPULATION</b> (88): flash loan (Balancer V2), pool price moved 300%, protocol read the pool afterwards and lost 8.0%</li>
+</ul>
+<p>Fund movements (raw amounts):</p><pre>0x0000000000000000000000000000000000000011 -&gt; 0x0000000000000000000000000000000000000016  0x0000000000000000000000000000000000000012  80000000000000000000</pre>
+<p>Call timeline:</p><pre>CALL 0x00000000 -&gt; 0x00000000 0x00000000
+  CALL 0x00000000 -&gt; 0x00000000 0x00000000
+    CALL 0x00000000 -&gt; 0x00000000 0xf04f2707
+      CALL 0x00000000 -&gt; 0x00000000 0x00000000
+      CALL 0x00000000 -&gt; 0x00000000 0x00000000
+        STATICCALL 0x00000000 -&gt; 0x00000000 0x0902f1ac</pre>
+<h3>MEDIUM 65: DemoVault, block 100</h3><p><code>0x7768616c652d6578697400000000000000000000000000000000000000000000</code><br>sender <code>0x0000000000000000000000000000000000000014</code>, detected 0.0s after block time</p><ul>
+<li><b>R4_LARGE_OUTFLOW</b> (65): protocol lost 25.0% of a tracked balance in one transaction</li>
+</ul>
+<p>Fund movements (raw amounts):</p><pre>0x0000000000000000000000000000000000000011 -&gt; 0x0000000000000000000000000000000000000016  0x0000000000000000000000000000000000000012  250000000000000000000</pre>
+<p>Call timeline:</p><pre>CALL 0x00000000 -&gt; 0x00000000 0x00000000</pre>

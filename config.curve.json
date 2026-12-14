@@ -1,0 +1,21 @@
+
+{
+  "network": "Ethereum Mainnet",
+  "protocols": {
+    "Curve alETH-ETH": {
+      "addresses": [
+        "0xc4c319e2d4d66cca4464c0c2b32c9bd23ebe784e"
+      ],
+      "tokens": [
+        "ETH"
+      ]
+    }
+  },
+  "weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "price_sources": [],
+  "trusted_executors": [],
+  "allow_senders": [],
+  "thresholds": {
+    "alert_score": 50
+  }
+}

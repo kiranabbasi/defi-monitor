@@ -1,0 +1,6 @@
+requests>=2.31
+eth-utils>=4
+eth-hash[pycryptodome]>=0.7
+eth-abi>=5
+streamlit>=1.68.0
+pytest>=8

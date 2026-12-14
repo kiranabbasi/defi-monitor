@@ -1,0 +1,24 @@
+{
+  "network": "Ethereum Mainnet",
+  "protocols": {
+    "Uniswap V2 USDC-WETH": {
+      "addresses": [
+        "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc"
+      ],
+      "tokens": [
+        "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+        "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2"
+      ]
+    }
+  },
+  "weth": "0xc02aaa39b223fe8d0a0e5c4f27ead9083c756cc2",
+  "price_sources": [
+    "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc"
+  ],
+  "trusted_executors": [],
+  "allow_senders": [],
+  "thresholds": {
+    "alert_score": 50,
+    "large_loss": 0.1
+  }
+}

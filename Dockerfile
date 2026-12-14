@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY exploitmon ./exploitmon
+COPY dashboard.py config.example.json ./
+COPY .streamlit ./.streamlit
+RUN useradd -m app && mkdir /data && chown app /data
+USER app
+ENTRYPOINT ["python", "-m", "exploitmon", "--db", "/data/monitor.db"]
+CMD ["demo"]

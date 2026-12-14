@@ -1,0 +1,14 @@
+{
+  "_comment": "Replace the zero-padded placeholders with real addresses and verify each one on a block explorer.",
+  "protocols": {
+    "MyProtocol": {
+      "addresses": ["0x0000000000000000000000000000000000000011"],
+      "tokens": ["ETH", "0x0000000000000000000000000000000000000012"]
+    }
+  },
+  "weth": null,
+  "price_sources": [],
+  "trusted_executors": [],
+  "allow_senders": [],
+  "thresholds": {"alert_score": 50, "large_loss": 0.10}
+}

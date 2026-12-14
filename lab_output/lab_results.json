@@ -1,0 +1,103 @@
+{
+ "scenarios": [
+  {
+   "scenario": "small-withdrawal",
+   "label": "normal",
+   "expected": "quiet",
+   "live_score": 0,
+   "live_rules": [],
+   "as_expected": true
+  },
+  {
+   "scenario": "normal-borrow",
+   "label": "normal",
+   "expected": "quiet",
+   "live_score": 0,
+   "live_rules": [],
+   "as_expected": true
+  },
+  {
+   "scenario": "flash-arbitrage",
+   "label": "normal",
+   "expected": "quiet",
+   "live_score": 0,
+   "live_rules": [],
+   "as_expected": true
+  },
+  {
+   "scenario": "whale-exit",
+   "label": "normal",
+   "expected": "R4_LARGE_OUTFLOW (false alarm)",
+   "live_score": 68,
+   "live_rules": [
+    "R4_LARGE_OUTFLOW"
+   ],
+   "as_expected": true
+  },
+  {
+   "scenario": "reentrancy",
+   "label": "attack",
+   "expected": "R2_REENTRANT_DRAIN",
+   "live_score": 95,
+   "live_rules": [
+    "R2_REENTRANT_DRAIN",
+    "R4_LARGE_OUTFLOW"
+   ],
+   "as_expected": true
+  },
+  {
+   "scenario": "flash-price-manipulation",
+   "label": "attack",
+   "expected": "R1_PRICE_MANIPULATION",
+   "live_score": 93,
+   "live_rules": [
+    "R1_PRICE_MANIPULATION",
+    "R4_LARGE_OUTFLOW"
+   ],
+   "as_expected": true
+  },
+  {
+   "scenario": "takeover-then-sweep",
+   "label": "attack",
+   "expected": "R3_OUTFLOW_AFTER_CHANGE",
+   "live_score": 91,
+   "live_rules": [
+    "R3_OUTFLOW_AFTER_CHANGE",
+    "R4_LARGE_OUTFLOW"
+   ],
+   "as_expected": true
+  },
+  {
+   "scenario": "gradual-drain (5th tx)",
+   "label": "attack",
+   "expected": "R5_ROLLING_OUTFLOW",
+   "live_score": 72,
+   "live_rules": [
+    "R5_ROLLING_OUTFLOW"
+   ],
+   "as_expected": true
+  }
+ ],
+ "alerts_sent": 5,
+ "replay_single_tx": {
+  "threshold": 50,
+  "tp": 3,
+  "fp": 1,
+  "fn": 1,
+  "tn": 3,
+  "recall": 0.75,
+  "recall_95ci": [
+   0.3006360524426366,
+   0.9544139373553637
+  ],
+  "precision": 0.75,
+  "false_positive_rate": 0.25,
+  "by_type": {
+   "price manipulation": "1/1",
+   "gradual drain": "0/1",
+   "reentrancy": "1/1",
+   "access control": "1/1"
+  }
+ },
+ "median_latency_s": 0.8241920471191406
+}
