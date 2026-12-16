@@ -1,0 +1,134 @@
+{
+  "dataset": "Controlled security scenarios",
+  "threshold": 50,
+  "rules_only": {
+    "tp": 5,
+    "fp": 1,
+    "tn": 3,
+    "fn": 0,
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "accuracy": 0.8888888888888888,
+    "false_positive_rate": 0.25
+  },
+  "hybrid": {
+    "tp": 5,
+    "fp": 1,
+    "tn": 3,
+    "fn": 0,
+    "precision": 0.8333333333333334,
+    "recall": 1.0,
+    "f1": 0.9090909090909091,
+    "accuracy": 0.8888888888888888,
+    "false_positive_rate": 0.25
+  },
+  "anomalies": 3,
+  "scenarios": [
+    {
+      "scenario": "small-withdrawal",
+      "label": "normal",
+      "protocol": "DemoVault",
+      "rules_score": 0,
+      "hybrid_score": 0,
+      "anomalous": false,
+      "score_change": 0,
+      "rules": []
+    },
+    {
+      "scenario": "flash-arbitrage",
+      "label": "normal",
+      "protocol": "DemoVault",
+      "rules_score": 0,
+      "hybrid_score": 0,
+      "anomalous": false,
+      "score_change": 0,
+      "rules": []
+    },
+    {
+      "scenario": "deposit",
+      "label": "normal",
+      "protocol": "DemoVault",
+      "rules_score": 0,
+      "hybrid_score": 0,
+      "anomalous": false,
+      "score_change": 0,
+      "rules": []
+    },
+    {
+      "scenario": "whale-exit",
+      "label": "normal",
+      "protocol": "DemoVault",
+      "rules_score": 65,
+      "hybrid_score": 70,
+      "anomalous": true,
+      "score_change": 5,
+      "rules": [
+        "R4_LARGE_OUTFLOW"
+      ]
+    },
+    {
+      "scenario": "reentrant-shape",
+      "label": "attack",
+      "protocol": "DemoVault",
+      "rules_score": 88,
+      "hybrid_score": 88,
+      "anomalous": false,
+      "score_change": 0,
+      "rules": [
+        "R2_REENTRANT_DRAIN",
+        "R4_LARGE_OUTFLOW"
+      ]
+    },
+    {
+      "scenario": "price-shape",
+      "label": "attack",
+      "protocol": "DemoVault",
+      "rules_score": 88,
+      "hybrid_score": 88,
+      "anomalous": false,
+      "score_change": 0,
+      "rules": [
+        "R1_PRICE_MANIPULATION"
+      ]
+    },
+    {
+      "scenario": "upgrade-then-drain",
+      "label": "attack",
+      "protocol": "DemoVault",
+      "rules_score": 91,
+      "hybrid_score": 96,
+      "anomalous": true,
+      "score_change": 5,
+      "rules": [
+        "R3_PRIVILEGED_CHANGE",
+        "R3_OUTFLOW_AFTER_CHANGE",
+        "R4_LARGE_OUTFLOW"
+      ]
+    },
+    {
+      "scenario": "flash-logic-drain",
+      "label": "attack",
+      "protocol": "DemoVault",
+      "rules_score": 90,
+      "hybrid_score": 95,
+      "anomalous": true,
+      "score_change": 5,
+      "rules": [
+        "R4_LARGE_OUTFLOW"
+      ]
+    },
+    {
+      "scenario": "slow-drain",
+      "label": "attack",
+      "protocol": "DemoVault",
+      "rules_score": 72,
+      "hybrid_score": 72,
+      "anomalous": false,
+      "score_change": 0,
+      "rules": [
+        "R5_ROLLING_OUTFLOW"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "algorithm": "Isolation Forest",
+  "training_samples": 2000,
+  "training_source": "Calibrated synthetic features",
+  "trees": 200,
+  "features": 7,
+  "quantile": 0.01,
+  "protocols": [
+    "DemoVault"
+  ],
+  "random_seed": 42,
+  "training_categories": [
+    "Routine transactions",
+    "Flash-loan arbitrage",
+    "Legitimate large withdrawals"
+  ]
+}

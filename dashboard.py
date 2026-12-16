@@ -3,15 +3,16 @@ import sys
 import streamlit as st
 from exploitmon.ui import pages, theme, research
 from exploitmon.ui.data import Repo
+from exploitmon.ui import ml_page
 from pathlib import Path
 BASE = Path(__file__).resolve().parent
-initial = Path(sys.argv[1]) if len(sys.argv) > 1 else BASE / 'live_monitor.db'
+initial = Path(sys.argv[1]) if len(sys.argv) > 1 else (BASE / 'benchmark.db' if (BASE / 'benchmark.db').exists() else BASE / 'live_monitor.db')
 initial = initial.resolve()
 choices = list(dict.fromkeys([initial, *sorted(BASE.glob('*.db')), BASE / 'lab_output/lab.db']))
 
 st.set_page_config(page_title='ExploitMon', page_icon=':material/shield:', layout='wide', initial_sidebar_state='collapsed')
 st.html(theme.CSS)  # CSS-only HTML; Streamlit does not render a visible Markdown block.
-SECTIONS = {'Overview': pages.overview, 'Incidents': pages.incidents_page, 'Investigation': pages.investigation, 'Monitoring': pages.monitoring, 'Protocols': research.protocols, 'Evaluation': research.evaluation}
+SECTIONS = {'Overview': pages.overview, 'Incidents': pages.incidents_page,'Machine Learning': ml_page.render, 'Investigation': pages.investigation, 'Monitoring': pages.monitoring, 'Protocols': research.protocols, 'Evaluation': research.evaluation}
 DB = str(st.selectbox('Data source', choices, format_func=lambda p: str(p.relative_to(BASE)) if p.is_relative_to(BASE) else str(p), key='database_source'))
 shell_repo = Repo(DB)
 try:

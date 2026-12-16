@@ -1,0 +1,5 @@
+[
+  {"name":"Curve alETH-ETH","tx":"0xb676d789bb8b66a08105c844a49c2bcffb400e5c1cfabd4bc30cca4bff3c9801","label":"attack","type":"reentrancy","addresses":["0xc4c319e2d4d66cca4464c0c2b32c9bd23ebe784e"],"tokens":["ETH"],"source":"https://llamarisk.com/research/curve-pool-reentrancy-exploit-postmortem"},
+  {"name":"Curve pETH-ETH","tx":"0xa84aa065ce61dbb1eb50ab6ae67fc31a9da50dd2c74eefd561661bfce2f1620c","label":"attack","type":"reentrancy","addresses":["0x9848482da3ee3076165ce6497eda906e66bb85c5"],"tokens":["ETH"],"source":"https://llamarisk.com/research/curve-pool-reentrancy-exploit-postmortem"},
+  {"name":"Curve msETH-ETH","tx":"0xc93eb238ff42632525e990119d3edc7775299a70b56e54d83ec4f53736400964","label":"attack","type":"reentrancy","addresses":["0xc897b98272aa23714464ea2a0bd5180f1b8c0025"],"tokens":["ETH"],"source":"https://llamarisk.com/research/curve-pool-reentrancy-exploit-postmortem"}
+]

@@ -1,7 +1,7 @@
 [
   {
     "tx": "0xb676d789bb8b66a08105c844a49c2bcffb400e5c1cfabd4bc30cca4bff3c9801",
-    "label": 1,
+    "label": "attack",
     "name": "Curve alETH-ETH Reentrancy Exploit - July 30 2023"
   }
 ]
